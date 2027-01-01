@@ -54,6 +54,53 @@ TOOLS: list[dict[str, Any]] = [
                 "target"
             ]
         }
+    },
+    {
+        "name": "syft_packages",
+        "description": "List detected packages from an image or directory (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "target"
+            ]
+        }
+    },
+    {
+        "name": "syft_convert",
+        "description": "Convert an SBOM file between CycloneDX, SPDX, and Syft JSON (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "input_path": {
+                    "type": "string"
+                },
+                "format": {
+                    "type": "string",
+                    "enum": [
+                        "spdx-json",
+                        "cyclonedx-json",
+                        "syft-json"
+                    ]
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "input_path",
+                "format"
+            ]
+        }
     }
 ]
 
