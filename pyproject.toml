@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syft-mcp"
+version = "0.1.0"
+description = "Zero-dependency MCP server for Anchore Syft SBOM generation (CycloneDX/SPDX)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["syft", "sbom", "mcp", "security", "containers", "devsecops"]
+dependencies = []
+
+[project.scripts]
+syft-mcp = "syft_mcp.server:main"
+
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/syft-mcp"
+Repository = "https://github.com/YashkumarNavadiya/syft-mcp"
+Issues = "https://github.com/YashkumarNavadiya/syft-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
