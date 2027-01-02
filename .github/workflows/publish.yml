@@ -25,15 +25,14 @@ jobs:
 
   mcp-registry-publish:
     needs: pypi-publish
-    if: hashFiles('server.json') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install mcp-publisher
-        run: |
-          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
-          sudo mv mcp-publisher /usr/local/bin/
       - name: Publish to Official MCP Registry (OIDC)
         run: |
-          mcp-publisher login github-oidc
-          mcp-publisher publish
+          if [ -f server.json ]; then
+            curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+            sudo mv mcp-publisher /usr/local/bin/
+            mcp-publisher login github-oidc
+            mcp-publisher publish
+          fi
